@@ -6,10 +6,10 @@
 //  Copyright © 2019 LamTsanFeng. All rights reserved.
 //
 
-#import "LFImageView.h"
+#import "LFContextImageView.h"
 #import "LFSampleBufferHolder.h"
 
-@interface LFImageView () <GLKViewDelegate>
+@interface LFContextImageView () <GLKViewDelegate>
 
 @property (nonatomic, strong) GLKView *GLKView;
 
@@ -17,7 +17,7 @@
 
 @end
 
-@implementation LFImageView
+@implementation LFContextImageView
 
 - (instancetype)initWithFrame:(CGRect)frame {
     self = [super initWithFrame:frame];
@@ -265,7 +265,7 @@
     if (image == nil) {
         self.CIImage = nil;
     } else {
-        self.preferredCIImageTransform = [LFImageView preferredCIImageTransformFromUIImage:image];
+        self.preferredCIImageTransform = [LFContextImageView preferredCIImageTransformFromUIImage:image];
         self.CIImage = [CIImage imageWithCGImage:image.CGImage];
     }
 }

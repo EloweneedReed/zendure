@@ -17,7 +17,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 
-@interface LFImageView : UIView
+@interface LFContextImageView : UIView
 
 /**
  The context type to use when loading the context.
