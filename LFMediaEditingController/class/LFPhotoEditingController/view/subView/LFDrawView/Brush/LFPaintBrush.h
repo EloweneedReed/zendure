@@ -10,11 +10,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-OBJC_EXTERN const NSString *LFBrushLineColor;
+OBJC_EXTERN NSString *const LFPaintBrushLineColor;
 
 @interface LFPaintBrush : LFBrush
 
-/** 线颜色 */
+/** 线颜色 默认红色 */
 @property (nonatomic, strong) UIColor *lineColor;
 
 @end

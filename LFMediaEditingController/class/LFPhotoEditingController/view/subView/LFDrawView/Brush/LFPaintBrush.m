@@ -8,14 +8,7 @@
 
 #import "LFPaintBrush.h"
 
-const NSString *LFBrushLineColor = @"LFBrushLineColor";
-
-inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
-    return (CGPoint) {
-        (p0.x + p1.x) / 2.0,
-        (p0.y + p1.y) / 2.0
-    };
-}
+NSString *const LFPaintBrushLineColor = @"LFPaintBrushLineColor";
 
 @interface LFPaintBrush ()
 
@@ -31,7 +24,7 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
 {
     self = [super init];
     if (self) {
-        _lineColor = [UIColor redColor];
+        self.lineColor = [UIColor redColor];
     }
     return self;
 }
@@ -40,7 +33,7 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
 {
     [super addPoint:point];
     if (self.path) {
-        CGPoint midPoint = LFPaintBrushMidPoint(self.previousPoint, point);
+        CGPoint midPoint = LFBrushMidPoint(self.previousPoint, point);
         // 使用二次曲线方程式
         [self.path addQuadCurveToPoint:midPoint controlPoint:self.previousPoint];
         self.layer.path = self.path.CGPath;
@@ -61,11 +54,6 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
     return layer;
 }
 
-- (CGPoint)currentPoint
-{
-    return self.path.currentPoint;
-}
-
 - (NSDictionary *)allTracks
 {
     NSDictionary *superAllTracks = [super allTracks];
@@ -74,7 +62,7 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
     if (superAllTracks) {
         myAllTracks = [NSMutableDictionary dictionary];
         [myAllTracks addEntriesFromDictionary:superAllTracks];
-        [myAllTracks addEntriesFromDictionary:@{LFBrushLineColor:self.lineColor}];
+        [myAllTracks addEntriesFromDictionary:@{LFPaintBrushLineColor:self.lineColor}];
     }
     return myAllTracks;
 }
@@ -82,7 +70,7 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
 + (CALayer *__nullable)drawLayerWithTrackDict:(NSDictionary *)trackDict
 {
     CGFloat lineWidth = [trackDict[LFBrushLineWidth] floatValue];
-    UIColor *lineColor = trackDict[LFBrushLineColor];
+    UIColor *lineColor = trackDict[LFPaintBrushLineColor];
     NSArray <NSString /*CGPoint*/*>*allPoints = trackDict[LFBrushAllPoints];
     
     if (allPoints) {
@@ -93,7 +81,7 @@ inline static CGPoint LFPaintBrushMidPoint(CGPoint p0, CGPoint p1) {
             if (path == nil) {
                 path = [[self class] createBezierPathWithPoint:point];
             } else {
-                CGPoint midPoint = LFPaintBrushMidPoint(previousPoint, point);
+                CGPoint midPoint = LFBrushMidPoint(previousPoint, point);
                 // 使用二次曲线方程式
                 [path addQuadCurveToPoint:midPoint controlPoint:previousPoint];
             }
