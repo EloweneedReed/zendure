@@ -7,12 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-
-typedef NS_ENUM(NSUInteger, LFSplashStateType) {
-    /** 马赛克 */
-    LFSplashStateType_Mosaic,
-    LFSplashStateType_Blurry,
-};
+#import "LFPhotoEditingType.h"
 
 @interface LFSplashView : UIView
 
