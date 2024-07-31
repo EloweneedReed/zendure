@@ -1,5 +1,5 @@
 //
-//  LFPhotoEditingHeader.h
+//  LFMediaEditingHeader.h
 //  LFMediaEditingDEMO
 //
 //  Created by LamTsanFeng on 2017/6/5.
@@ -8,8 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
-#ifndef LFPhotoEditingHeader_h
-#define LFPhotoEditingHeader_h
+#ifndef LFMediaEditingHeader_h
+#define LFMediaEditingHeader_h
 
 #define iOS7Later ([UIDevice currentDevice].systemVersion.floatValue >= 7.0f)
 #define iOS8Later ([UIDevice currentDevice].systemVersion.floatValue >= 8.0f)
@@ -42,4 +42,4 @@ extern NSString *const kEditPath;
 /** 贴图资源路径 */
 extern NSString *const kStickersPath;
 
-#endif /* LFPhotoEditingHeader_h */
+#endif /* LFMediaEditingHeader_h */

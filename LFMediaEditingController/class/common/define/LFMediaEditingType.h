@@ -22,6 +22,19 @@ typedef NS_ENUM(NSUInteger, LFPhotoEditingType) {
     LFPhotoEditingType_crop,
 };
 
+typedef NS_ENUM(NSUInteger, LFVideoEditingType) {
+    /** 绘画 */
+    LFVideoEditingType_draw = 0,
+    /** 贴图 */
+    LFVideoEditingType_sticker,
+    /** 文本 */
+    LFVideoEditingType_text,
+    /** 模糊 */
+    LFVideoEditingType_splash,
+    /** 修剪 */
+    LFVideoEditingType_crop,
+};
+
 typedef NS_ENUM(NSUInteger, LFSplashStateType) {
     /** 马赛克 */
     LFSplashStateType_Mosaic,
